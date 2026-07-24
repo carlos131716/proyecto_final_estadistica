@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="">
+
+<title>Informe final de Estadística — ENAHO 2024</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Informe_ENAHO_2024_Quarto_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/popper.min.js"></script>
+<script src="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Informe_ENAHO_2024_Quarto_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Informe_ENAHO_2024_Quarto_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Informe_ENAHO_2024_Quarto_files/libs/bootstrap/bootstrap-4d7f0bce1131f3e5f9547cd857cfbfc8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenido</h2>
+   
+  <ul>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción"><span class="header-section-number">1</span> Introducción</a></li>
+  <li><a href="#objetivos" id="toc-objetivos" class="nav-link" data-scroll-target="#objetivos"><span class="header-section-number">2</span> Objetivos</a>
+  <ul class="collapse">
+  <li><a href="#objetivo-general" id="toc-objetivo-general" class="nav-link" data-scroll-target="#objetivo-general"><span class="header-section-number">2.1</span> Objetivo general</a></li>
+  <li><a href="#objetivos-específicos" id="toc-objetivos-específicos" class="nav-link" data-scroll-target="#objetivos-específicos"><span class="header-section-number">2.2</span> Objetivos específicos</a></li>
+  </ul></li>
+  <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología"><span class="header-section-number">3</span> Metodología</a></li>
+  <li><a href="#resultados" id="toc-resultados" class="nav-link" data-scroll-target="#resultados"><span class="header-section-number">4</span> Resultados</a>
+  <ul class="collapse">
+  <li><a href="#interrupción-universitaria" id="toc-interrupción-universitaria" class="nav-link" data-scroll-target="#interrupción-universitaria"><span class="header-section-number">4.1</span> Interrupción universitaria</a></li>
+  <li><a href="#interrupción-según-sexo" id="toc-interrupción-según-sexo" class="nav-link" data-scroll-target="#interrupción-según-sexo"><span class="header-section-number">4.2</span> Interrupción según sexo</a></li>
+  <li><a href="#área-pobreza-trabajo-e-internet" id="toc-área-pobreza-trabajo-e-internet" class="nav-link" data-scroll-target="#área-pobreza-trabajo-e-internet"><span class="header-section-number">4.3</span> Área, pobreza, trabajo e internet</a></li>
+  <li><a href="#edad" id="toc-edad" class="nav-link" data-scroll-target="#edad"><span class="header-section-number">4.4</span> Edad</a>
+  <ul class="collapse">
+  <li><a href="#cuartiles-de-la-edad" id="toc-cuartiles-de-la-edad" class="nav-link" data-scroll-target="#cuartiles-de-la-edad"><span class="header-section-number">4.4.1</span> Cuartiles de la edad</a></li>
+  <li><a href="#deciles-de-la-edad" id="toc-deciles-de-la-edad" class="nav-link" data-scroll-target="#deciles-de-la-edad"><span class="header-section-number">4.4.2</span> Deciles de la edad</a></li>
+  </ul></li>
+  <li><a href="#ingreso-mensual-per-cápita" id="toc-ingreso-mensual-per-cápita" class="nav-link" data-scroll-target="#ingreso-mensual-per-cápita"><span class="header-section-number">4.5</span> Ingreso mensual per cápita</a>
+  <ul class="collapse">
+  <li><a href="#cuartiles-del-ingreso" id="toc-cuartiles-del-ingreso" class="nav-link" data-scroll-target="#cuartiles-del-ingreso"><span class="header-section-number">4.5.1</span> Cuartiles del ingreso</a></li>
+  <li><a href="#deciles-del-ingreso" id="toc-deciles-del-ingreso" class="nav-link" data-scroll-target="#deciles-del-ingreso"><span class="header-section-number">4.5.2</span> Deciles del ingreso</a></li>
+  </ul></li>
+  <li><a href="#interrupción-según-grupo-de-edad" id="toc-interrupción-según-grupo-de-edad" class="nav-link" data-scroll-target="#interrupción-según-grupo-de-edad"><span class="header-section-number">4.6</span> Interrupción según grupo de edad</a></li>
+  <li><a href="#departamentos-con-mayor-porcentaje-de-interrupción" id="toc-departamentos-con-mayor-porcentaje-de-interrupción" class="nav-link" data-scroll-target="#departamentos-con-mayor-porcentaje-de-interrupción"><span class="header-section-number">4.7</span> Departamentos con mayor porcentaje de interrupción</a></li>
+  <li><a href="#motivos-declarados" id="toc-motivos-declarados" class="nav-link" data-scroll-target="#motivos-declarados"><span class="header-section-number">4.8</span> Motivos declarados</a></li>
+  </ul></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones"><span class="header-section-number">5</span> Conclusiones</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">6</span> Referencias</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Otros formatos</h2><ul><li><a href="Informe_ENAHO_2024_Quarto.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+
+
+
+<div class="caratula">
+<div class="encabezado-caratula">
+<p><strong>UNIVERSIDAD NACIONAL AGRARIA DE LA SELVA</strong></p>
+<p><strong>FACULTAD DE INGENIERÍA EN INFORMÁTICA Y SISTEMAS</strong></p>
+<p><strong>ESCUELA PROFESIONAL DE INGENIERÍA EN INFORMÁTICA Y SISTEMAS</strong></p>
+</div>
+<div class="logos-caratula">
+<p><img src="imagenes/logo_unas.png" class="img-fluid" alt="Logotipo de la Universidad Nacional Agraria de la Selva" width="125"></p>
+<p><img src="imagenes/logo_fiis.png" class="img-fluid" alt="Logotipo de la Facultad de Ingeniería en Informática y Sistemas" width="115"></p>
+</div>
+<div class="titulo-caratula">
+<p><strong>ANÁLISIS ESTADÍSTICO DE LOS FACTORES SOCIOECONÓMICOS RELACIONADOS CON LA INTERRUPCIÓN DE LOS ESTUDIOS UNIVERSITARIOS EN JÓVENES DE 18 A 29 AÑOS DEL PERÚ, SEGÚN LA ENAHO 2024</strong></p>
+</div>
+<div class="datos-caratula">
+<p><strong>ALUMNO:</strong> Rojas Fernandez Carlos Antonio</p>
+<p><strong>DOCENTE:</strong> Bermúdez Pino, Wilmer Julio</p>
+<p><strong>ASIGNATURA:</strong> Estadística General</p>
+</div>
+<div class="pie-caratula">
+<p><strong>TINGO MARÍA – PERÚ</strong></p>
+<p><strong>2026</strong></p>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+<section id="introducción" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introducción</h1>
+<p>La interrupción de los estudios universitarios constituye un fenómeno relevante porque puede afectar la formación profesional, la inserción laboral y las oportunidades de movilidad social. El presente informe analiza a jóvenes peruanos de 18 a 29 años con educación superior universitaria incompleta utilizando los microdatos de la Encuesta Nacional de Hogares 2024.</p>
+<p>La ENAHO no contiene una variable denominada <em>deserción universitaria</em>. En este estudio, la interrupción operativa identifica a los jóvenes con educación universitaria incompleta que no estaban matriculados en 2024. Por ello, los resultados describen ausencia de matrícula y no necesariamente abandono definitivo.</p>
+</section>
+<section id="objetivos" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Objetivos</h1>
+<section id="objetivo-general" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="objetivo-general"><span class="header-section-number">2.1</span> Objetivo general</h2>
+<p>Realizar un análisis estadístico descriptivo y comparativo de las características socioeconómicas relacionadas con la interrupción de los estudios universitarios en jóvenes de 18 a 29 años del Perú, utilizando los microdatos de la ENAHO 2024.</p>
+</section>
+<section id="objetivos-específicos" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="objetivos-específicos"><span class="header-section-number">2.2</span> Objetivos específicos</h2>
+<ul>
+<li>Describir la interrupción universitaria mediante frecuencias absolutas y relativas.</li>
+<li>Analizar la edad y el ingreso mensual per cápita mediante medidas estadísticas.</li>
+<li>Comparar descriptivamente la interrupción según sexo, pobreza, trabajo, edad y departamento.</li>
+<li>Elaborar tablas y gráficos reproducibles en RStudio.</li>
+</ul>
+</section>
+</section>
+<section id="metodología" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Metodología</h1>
+<p>La investigación presenta un enfoque cuantitativo, con alcance descriptivo y comparativo. El diseño es no experimental u observacional, transversal y basado en datos secundarios.</p>
+<p>La unidad de análisis es cada joven de 18 a 29 años con educación superior universitaria incompleta registrado en la ENAHO 2024. La muestra analítica contiene <strong>3,484 registros válidos y únicos</strong>.</p>
+<p>Se utilizaron los módulos 02, 03, 05 y 34 de la ENAHO. El análisis comprende frecuencias (<code>fi</code>), frecuencias relativas (<code>hi</code>), porcentajes (<code>hi%</code>), media, mediana, moda, varianza, desviación estándar, coeficiente de variación, cuartiles, deciles y gráficos estadísticos.</p>
+<p>Para cada categoría, el porcentaje de interrupción se calcula mediante:</p>
+<p><span class="math display">\[
+hi\% = \frac{fi}{n_i}\times 100
+\]</span></p>
+</section>
+<section id="resultados" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Resultados</h1>
+<section id="interrupción-universitaria" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="interrupción-universitaria"><span class="header-section-number">4.1</span> Interrupción universitaria</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tabla_interrupcion <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(interrupcion_universitaria, <span class="at">name =</span> <span class="st">"fi"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">hi =</span> fi <span class="sc">/</span> <span class="fu">sum</span>(fi),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">hi%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(hi <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(Condición <span class="ot">=</span> interrupcion_universitaria)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_interrupcion, <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-interrupcion" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-interrupcion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: Distribución de los jóvenes según interrupción universitaria
+</figcaption>
+<div aria-describedby="tbl-interrupcion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Condición</th>
+<th style="text-align: right;">fi</th>
+<th style="text-align: right;">hi</th>
+<th style="text-align: right;">hi%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Interrumpió</td>
+<td style="text-align: right;">877</td>
+<td style="text-align: right;">0.2517222</td>
+<td style="text-align: right;">25.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No interrumpió</td>
+<td style="text-align: right;">2607</td>
+<td style="text-align: right;">0.7482778</td>
+<td style="text-align: right;">74.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>De los 877 jóvenes que interrumpieron sus estudios, estos representan el 25.2% de los registros analizados.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tabla_interrupcion,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">hi%</span><span class="st">`</span>, <span class="at">fill =</span> Condición)) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_polar</span>(<span class="at">theta =</span> <span class="st">"y"</span>) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">`</span><span class="at">hi%</span><span class="st">`</span>, <span class="st">"%"</span>)),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">position =</span> <span class="fu">position_stack</span>(<span class="at">vjust =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Interrumpió"</span> <span class="ot">=</span> <span class="st">"#EF8618"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"No interrumpió"</span> <span class="ot">=</span> <span class="st">"#16747D"</span>)) <span class="sc">+</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"Condición"</span>) <span class="sc">+</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-interrupcion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-interrupcion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-interrupcion-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-interrupcion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Distribución porcentual de la interrupción universitaria
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 1 (gráfico circular de frecuencia relativa porcentual, hi%):</strong> El 25.2% de los 3,484 jóvenes interrumpió sus estudios y el 74.8% no los interrumpió. En términos muestrales, aproximadamente uno de cada cuatro jóvenes no estaba matriculado en 2024. Este resultado describe interrupción y no necesariamente abandono definitivo.</p>
+</section>
+<section id="interrupción-según-sexo" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="interrupción-según-sexo"><span class="header-section-number">4.2</span> Interrupción según sexo</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tabla_sexo <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sexo) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">ni =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">fi =</span> <span class="fu">sum</span>(interrumpio),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">hi =</span> fi <span class="sc">/</span> ni,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">hi%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(hi <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Xi (sexo)</span><span class="st">`</span> <span class="ot">=</span> sexo)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_sexo, <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-sexo" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;2: Interrupción universitaria según sexo
+</figcaption>
+<div aria-describedby="tbl-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Xi (sexo)</th>
+<th style="text-align: right;">ni</th>
+<th style="text-align: right;">fi</th>
+<th style="text-align: right;">hi</th>
+<th style="text-align: right;">hi%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hombre</td>
+<td style="text-align: right;">1701</td>
+<td style="text-align: right;">430</td>
+<td style="text-align: right;">0.2527925</td>
+<td style="text-align: right;">25.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mujer</td>
+<td style="text-align: right;">1783</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">0.2507011</td>
+<td style="text-align: right;">25.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><code>Xi</code> representa la categoría de sexo; <code>ni</code> es el total del grupo; <code>fi</code> es la cantidad que interrumpió; <code>hi</code> es la frecuencia relativa y <code>hi%</code> es su expresión porcentual.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tabla_sexo, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Xi (sexo)</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">hi%</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#16747D"</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">`</span><span class="at">hi%</span><span class="st">`</span>, <span class="st">"%"</span>)), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sexo"</span>, <span class="at">y =</span> <span class="st">"Porcentaje de interrupción (hi%)"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Interrupción universitaria según sexo"</span>) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">32</span>)) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  tema_grafico</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-sexo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-sexo-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Porcentaje de interrupción universitaria según sexo
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 2 (gráfico de barras de frecuencia relativa porcentual, hi%):</strong> De los 1,701 hombres analizados, 430 interrumpieron sus estudios, lo que representa 25.3%. Entre las mujeres, 447 de 1,783 interrumpieron, equivalente a 25.1%. La diferencia es solamente de 0.2 puntos porcentuales, por lo que ambos grupos presentan porcentajes prácticamente similares.</p>
+</section>
+<section id="área-pobreza-trabajo-e-internet" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="área-pobreza-trabajo-e-internet"><span class="header-section-number">4.3</span> Área, pobreza, trabajo e internet</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>resumen_categoria <span class="ot">&lt;-</span> <span class="cf">function</span>(variable, nombre) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  datos <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>({{ variable }})) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Categoría <span class="ot">=</span> {{ variable }}) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">fi =</span> <span class="fu">sum</span>(interrumpio),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">hi%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(fi <span class="sc">/</span> n <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Variable =</span> nombre, <span class="at">.before =</span> <span class="dv">1</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>tabla_socioeconomica <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">resumen_categoria</span>(area, <span class="st">"Área"</span>),</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">resumen_categoria</span>(pobreza_simple, <span class="st">"Pobreza"</span>),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">resumen_categoria</span>(trabajo_semana_pasada, <span class="st">"Trabajo"</span>),</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">resumen_categoria</span>(uso_internet_ultimo_mes, <span class="st">"Internet"</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_socioeconomica, <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"l"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-socioeconomica" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-socioeconomica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3: Interrupción según características socioeconómicas
+</figcaption>
+<div aria-describedby="tbl-socioeconomica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Categoría</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">fi</th>
+<th style="text-align: right;">hi%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Área</td>
+<td style="text-align: left;">Rural</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">27.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Área</td>
+<td style="text-align: left;">Urbana</td>
+<td style="text-align: right;">2984</td>
+<td style="text-align: right;">742</td>
+<td style="text-align: right;">24.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pobreza</td>
+<td style="text-align: left;">No pobre</td>
+<td style="text-align: right;">3191</td>
+<td style="text-align: right;">754</td>
+<td style="text-align: right;">23.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pobreza</td>
+<td style="text-align: left;">Pobre</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">42.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Trabajo</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: right;">1425</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">21.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trabajo</td>
+<td style="text-align: left;">Sí</td>
+<td style="text-align: right;">1059</td>
+<td style="text-align: right;">422</td>
+<td style="text-align: right;">39.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Internet</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">50.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Internet</td>
+<td style="text-align: left;">Sí</td>
+<td style="text-align: right;">3456</td>
+<td style="text-align: right;">863</td>
+<td style="text-align: right;">25.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Para la variable trabajo se utilizan solamente los registros con información disponible. Los valores vacíos no forman parte del denominador de ese porcentaje.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>grafico_pobreza <span class="ot">&lt;-</span> tabla_socioeconomica <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Variable <span class="sc">==</span> <span class="st">"Pobreza"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(grafico_pobreza, <span class="fu">aes</span>(<span class="at">x =</span> Categoría, <span class="at">y =</span> <span class="st">`</span><span class="at">hi%</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#193A66"</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">`</span><span class="at">hi%</span><span class="st">`</span>, <span class="st">"%"</span>)), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Porcentaje de interrupción (hi%)"</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Interrupción según condición de pobreza"</span>) <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">55</span>)) <span class="sc">+</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  tema_grafico</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-pobreza" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pobreza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-pobreza-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pobreza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Porcentaje de interrupción según condición de pobreza
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 3 (gráfico de barras de frecuencia relativa porcentual, hi%):</strong> Entre los jóvenes pobres, 123 de 293 interrumpieron sus estudios, equivalente a 42.0%. Entre los no pobres, interrumpieron 754 de 3,191, equivalente a 23.6%. La diferencia descriptiva es de 18.4 puntos porcentuales; sin embargo, el gráfico no demuestra que la pobreza sea la causa de la interrupción.</p>
+</section>
+<section id="edad" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="edad"><span class="header-section-number">4.4</span> Edad</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>tabla_edad <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(edad, <span class="at">name =</span> <span class="st">"fi"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(edad) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Fi =</span> <span class="fu">cumsum</span>(fi),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">hi =</span> fi <span class="sc">/</span> <span class="fu">sum</span>(fi),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Hi =</span> <span class="fu">cumsum</span>(hi),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">hi%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(hi <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Hi%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(Hi <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_edad, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-edad" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4: Distribución de frecuencias de la edad
+</figcaption>
+<div aria-describedby="tbl-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">edad</th>
+<th style="text-align: right;">fi</th>
+<th style="text-align: right;">Fi</th>
+<th style="text-align: right;">hi</th>
+<th style="text-align: right;">Hi</th>
+<th style="text-align: right;">hi%</th>
+<th style="text-align: right;">Hi%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">0.080</td>
+<td style="text-align: right;">0.080</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">8.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">462</td>
+<td style="text-align: right;">739</td>
+<td style="text-align: right;">0.133</td>
+<td style="text-align: right;">0.212</td>
+<td style="text-align: right;">13.3</td>
+<td style="text-align: right;">21.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">493</td>
+<td style="text-align: right;">1232</td>
+<td style="text-align: right;">0.142</td>
+<td style="text-align: right;">0.354</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">35.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">493</td>
+<td style="text-align: right;">1725</td>
+<td style="text-align: right;">0.142</td>
+<td style="text-align: right;">0.495</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">49.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">2136</td>
+<td style="text-align: right;">0.118</td>
+<td style="text-align: right;">0.613</td>
+<td style="text-align: right;">11.8</td>
+<td style="text-align: right;">61.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">337</td>
+<td style="text-align: right;">2473</td>
+<td style="text-align: right;">0.097</td>
+<td style="text-align: right;">0.710</td>
+<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">71.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">2763</td>
+<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">0.793</td>
+<td style="text-align: right;">8.3</td>
+<td style="text-align: right;">79.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">199</td>
+<td style="text-align: right;">2962</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.850</td>
+<td style="text-align: right;">5.7</td>
+<td style="text-align: right;">85.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">3101</td>
+<td style="text-align: right;">0.040</td>
+<td style="text-align: right;">0.890</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">89.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">3258</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.935</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">93.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">3374</td>
+<td style="text-align: right;">0.033</td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">96.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">3484</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tabla_edad, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(edad), <span class="at">y =</span> fi)) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#69AEC9"</span>) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Edad (años)"</span>, <span class="at">y =</span> <span class="st">"Frecuencia absoluta (fi)"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Distribución de jóvenes según edad"</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  tema_grafico</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-edad" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-edad-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Frecuencia absoluta de jóvenes según edad
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 4 (gráfico de barras de frecuencia absoluta, fi):</strong> Las edades de 20 y 21 años presentan la mayor frecuencia, con 493 jóvenes en cada edad. A partir de los 22 años, la cantidad de observaciones tiende a disminuir. Por ello, la muestra se concentra principalmente en las edades más jóvenes del rango estudiado.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>moda <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  valores <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">na.omit</span>(x))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  valores[<span class="fu">which.max</span>(<span class="fu">tabulate</span>(<span class="fu">match</span>(x, valores)))]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>estadisticos_edad <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  Estadístico <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Media"</span>, <span class="st">"Mediana"</span>, <span class="st">"Moda"</span>, <span class="st">"Varianza"</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Desviación estándar"</span>, <span class="st">"Coeficiente de variación"</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Mínimo"</span>, <span class="st">"Máximo"</span>),</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Resultado =</span> <span class="fu">c</span>(</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(datos<span class="sc">$</span>edad, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">median</span>(datos<span class="sc">$</span>edad, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">moda</span>(datos<span class="sc">$</span>edad),</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">var</span>(datos<span class="sc">$</span>edad, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sd</span>(datos<span class="sc">$</span>edad, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sd</span>(datos<span class="sc">$</span>edad, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">/</span> <span class="fu">mean</span>(datos<span class="sc">$</span>edad, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">min</span>(datos<span class="sc">$</span>edad, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(datos<span class="sc">$</span>edad, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(estadisticos_edad, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-estadisticos-edad" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-estadisticos-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;5: Estadísticos descriptivos de la edad
+</figcaption>
+<div aria-describedby="tbl-estadisticos-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Estadístico</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Media</td>
+<td style="text-align: right;">22.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mediana</td>
+<td style="text-align: right;">22.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moda</td>
+<td style="text-align: right;">20.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Varianza</td>
+<td style="text-align: right;">8.62</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Desviación estándar</td>
+<td style="text-align: right;">2.94</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coeficiente de variación</td>
+<td style="text-align: right;">13.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mínimo</td>
+<td style="text-align: right;">18.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Máximo</td>
+<td style="text-align: right;">29.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<section id="cuartiles-de-la-edad" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="cuartiles-de-la-edad"><span class="header-section-number">4.4.1</span> Cuartiles de la edad</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cuartiles_edad <span class="ot">&lt;-</span> <span class="fu">quantile</span>(datos<span class="sc">$</span>edad, <span class="fu">c</span>(.<span class="dv">25</span>, .<span class="dv">50</span>, .<span class="dv">75</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li><strong>Q1:</strong> el 25% tiene 20 años o menos.</li>
+<li><strong>Q2 – Mediana:</strong> el 50% tiene 22 años o menos.</li>
+<li><strong>Q3:</strong> el 75% tiene 24 años o menos.</li>
+</ul>
+</section>
+<section id="deciles-de-la-edad" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="deciles-de-la-edad"><span class="header-section-number">4.4.2</span> Deciles de la edad</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>deciles_edad <span class="ot">&lt;-</span> <span class="fu">quantile</span>(datos<span class="sc">$</span>edad, <span class="fu">seq</span>(.<span class="dv">10</span>, .<span class="dv">90</span>, .<span class="dv">10</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Decil =</span> <span class="fu">paste0</span>(<span class="st">"D"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">9</span>),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  Interpretación <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">90</span>, <span class="dv">10</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"% tiene "</span>, <span class="fu">as.numeric</span>(deciles_edad),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>                          <span class="st">" años o menos"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Decil</th>
+<th style="text-align: left;">Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">D1</td>
+<td style="text-align: left;">10% tiene 19 años o menos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D2</td>
+<td style="text-align: left;">20% tiene 19 años o menos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D3</td>
+<td style="text-align: left;">30% tiene 20 años o menos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D4</td>
+<td style="text-align: left;">40% tiene 21 años o menos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D5</td>
+<td style="text-align: left;">50% tiene 22 años o menos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D6</td>
+<td style="text-align: left;">60% tiene 22 años o menos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D7</td>
+<td style="text-align: left;">70% tiene 23 años o menos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D8</td>
+<td style="text-align: left;">80% tiene 25 años o menos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D9</td>
+<td style="text-align: left;">90% tiene 27 años o menos</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="ingreso-mensual-per-cápita" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="ingreso-mensual-per-cápita"><span class="header-section-number">4.5</span> Ingreso mensual per cápita</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>p99 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(datos<span class="sc">$</span>ingreso_mensual_percapita, .<span class="dv">99</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(datos <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>         <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ingreso_mensual_percapita),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>                ingreso_mensual_percapita <span class="sc">&lt;=</span> p99),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> ingreso_mensual_percapita)) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"#69AEC9"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Soles por persona"</span>, <span class="at">y =</span> <span class="st">"Frecuencia absoluta (fi)"</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Distribución del ingreso mensual per cápita"</span>) <span class="sc">+</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  tema_grafico</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-ingreso" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ingreso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-ingreso-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ingreso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Distribución del ingreso mensual per cápita hasta el percentil 99
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 5 (histograma de frecuencia absoluta, fi):</strong> Los ingresos se concentran principalmente en los valores bajos y medios y disminuyen conforme aumenta el ingreso. La cola hacia la derecha muestra una distribución asimétrica positiva. El gráfico se limita al percentil 99 para facilitar su lectura, pero los valores superiores permanecen incluidos en los cálculos estadísticos.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(datos, <span class="fu">aes</span>(<span class="at">x =</span> interrupcion_universitaria,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">y =</span> ingreso_mensual_percapita)) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"#69AEC9"</span>, <span class="at">outlier.size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5000</span>)) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Soles por persona"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Ingreso mensual per cápita según interrupción"</span>) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  tema_grafico</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-caja-ingreso" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-caja-ingreso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-caja-ingreso-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-caja-ingreso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Ingreso mensual per cápita según interrupción
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 6 (diagrama de caja y bigotes):</strong> La mediana del ingreso mensual per cápita es S/ 1,001.21 entre quienes interrumpieron y S/ 1,096.05 entre quienes no interrumpieron. Las cajas se superponen ampliamente, por lo que la diferencia central es moderada. Los puntos ubicados sobre los bigotes representan valores extremos y no necesariamente errores.</p>
+<section id="cuartiles-del-ingreso" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="cuartiles-del-ingreso"><span class="header-section-number">4.5.1</span> Cuartiles del ingreso</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>cuartiles_ingreso <span class="ot">&lt;-</span> <span class="fu">quantile</span>(datos<span class="sc">$</span>ingreso_mensual_percapita,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                              <span class="fu">c</span>(.<span class="dv">25</span>, .<span class="dv">50</span>, .<span class="dv">75</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li><strong>Q1:</strong> el 25% presenta un ingreso de S/ 701.72 o menos.</li>
+<li><strong>Q2 – Mediana:</strong> el 50% presenta un ingreso de S/ 1,072.52 o menos.</li>
+<li><strong>Q3:</strong> el 75% presenta un ingreso de S/ 1,620.64 o menos.</li>
+</ul>
+</section>
+<section id="deciles-del-ingreso" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="deciles-del-ingreso"><span class="header-section-number">4.5.2</span> Deciles del ingreso</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>deciles_ingreso <span class="ot">&lt;-</span> <span class="fu">quantile</span>(datos<span class="sc">$</span>ingreso_mensual_percapita,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">seq</span>(.<span class="dv">10</span>, .<span class="dv">90</span>, .<span class="dv">10</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Decil =</span> <span class="fu">paste0</span>(<span class="st">"D"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">9</span>),</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Ingreso mensual per cápita</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"S/ "</span>, <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">as.numeric</span>(deciles_ingreso), <span class="dv">2</span>),</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">nsmall =</span> <span class="dv">2</span>, <span class="at">big.mark =</span> <span class="st">","</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Decil</th>
+<th style="text-align: left;">Ingreso.mensual.per.cápita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">D1</td>
+<td style="text-align: left;">S/ 470.93</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D2</td>
+<td style="text-align: left;">S/ 630.99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D3</td>
+<td style="text-align: left;">S/ 772.70</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D4</td>
+<td style="text-align: left;">S/ 896.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D5</td>
+<td style="text-align: left;">S/ 1,072.52</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D6</td>
+<td style="text-align: left;">S/ 1,244.68</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D7</td>
+<td style="text-align: left;">S/ 1,476.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D8</td>
+<td style="text-align: left;">S/ 1,797.18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D9</td>
+<td style="text-align: left;">S/ 2,385.43</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="interrupción-según-grupo-de-edad" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="interrupción-según-grupo-de-edad"><span class="header-section-number">4.6</span> Interrupción según grupo de edad</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>tabla_grupo_edad <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(grupo_edad)) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(grupo_edad) <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">ni =</span> <span class="fu">n</span>(), <span class="at">fi =</span> <span class="fu">sum</span>(interrumpio),</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">hi%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(fi <span class="sc">/</span> ni <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_grupo_edad)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-grupo-edad" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grupo-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;6: Interrupción universitaria según grupo de edad
+</figcaption>
+<div aria-describedby="tbl-grupo-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">grupo_edad</th>
+<th style="text-align: right;">ni</th>
+<th style="text-align: right;">fi</th>
+<th style="text-align: right;">hi%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">18–20</td>
+<td style="text-align: right;">1232</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">18.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">21–23</td>
+<td style="text-align: right;">1241</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">18.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">24–26</td>
+<td style="text-align: right;">628</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;">34.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">27–29</td>
+<td style="text-align: right;">383</td>
+<td style="text-align: right;">206</td>
+<td style="text-align: right;">53.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tabla_grupo_edad, <span class="fu">aes</span>(<span class="at">x =</span> grupo_edad, <span class="at">y =</span> <span class="st">`</span><span class="at">hi%</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#16747D"</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">`</span><span class="at">hi%</span><span class="st">`</span>, <span class="st">"%"</span>)), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Grupo de edad"</span>, <span class="at">y =</span> <span class="st">"Porcentaje de interrupción (hi%)"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Interrupción según grupo de edad"</span>) <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">65</span>)) <span class="sc">+</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  tema_grafico</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-grupo-edad" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-grupo-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-grupo-edad-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grupo-edad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7: Porcentaje de interrupción universitaria según grupo de edad
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 7 (gráfico de barras de frecuencia relativa porcentual, hi%):</strong> La interrupción fue 18.3% entre los jóvenes de 18 a 20 años, 18.3% entre 21 y 23 años, 34.9% entre 24 y 26 años y 53.8% entre 27 y 29 años. El porcentaje es mayor en los grupos de mayor edad, aunque esta comparación descriptiva no demuestra causalidad.</p>
+</section>
+<section id="departamentos-con-mayor-porcentaje-de-interrupción" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="departamentos-con-mayor-porcentaje-de-interrupción"><span class="header-section-number">4.7</span> Departamentos con mayor porcentaje de interrupción</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>tabla_departamento <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(departamento)) <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(departamento) <span class="sc">|&gt;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">ni =</span> <span class="fu">n</span>(), <span class="at">fi =</span> <span class="fu">sum</span>(interrumpio),</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">hi%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(fi <span class="sc">/</span> ni <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">hi%</span><span class="st">`</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_departamento)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-departamento" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-departamento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;7: Departamentos con mayor porcentaje de interrupción
+</figcaption>
+<div aria-describedby="tbl-departamento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">departamento</th>
+<th style="text-align: right;">ni</th>
+<th style="text-align: right;">fi</th>
+<th style="text-align: right;">hi%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ayacucho</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">38.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pasco</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">37.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Madre de Dios</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">33.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ucayali</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">32.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Piura</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">29.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Amazonas</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">28.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Callao</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">28.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Moquegua</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">27.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lima</td>
+<td style="text-align: right;">602</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">27.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Huancavelica</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">27.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tabla_departamento,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(departamento, <span class="st">`</span><span class="at">hi%</span><span class="st">`</span>), <span class="at">y =</span> <span class="st">`</span><span class="at">hi%</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#193A66"</span>) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">`</span><span class="at">hi%</span><span class="st">`</span>, <span class="st">"%"</span>)), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(tabla_departamento<span class="sc">$</span><span class="st">`</span><span class="at">hi%</span><span class="st">`</span>) <span class="sc">+</span> <span class="dv">7</span>)) <span class="sc">+</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Porcentaje de interrupción (hi%)"</span>,</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Departamentos con mayor porcentaje de interrupción"</span>) <span class="sc">+</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  tema_grafico</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-departamento" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-departamento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-departamento-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-departamento-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8: Departamentos con mayor porcentaje de interrupción
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 8 (gráfico de barras horizontales de frecuencia relativa porcentual, hi%):</strong> Ayacucho presenta el mayor porcentaje de interrupción, con 38.0% (35 de 92 jóvenes), seguido de Pasco con 37.8% (31 de 82) y Madre de Dios con 33.8% (23 de 68). Los porcentajes se calcularon mediante <code>fi ÷ ni × 100</code> y deben interpretarse considerando que el tamaño del grupo es diferente en cada departamento.</p>
+</section>
+<section id="motivos-declarados" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="motivos-declarados"><span class="header-section-number">4.8</span> Motivos declarados</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>tabla_motivos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(interrumpio <span class="sc">==</span> <span class="dv">1</span>, <span class="sc">!</span><span class="fu">is.na</span>(motivo_no_estudia),</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>         motivo_no_estudia <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(motivo_no_estudia, <span class="at">name =</span> <span class="st">"fi"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">hi%</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(fi <span class="sc">/</span> <span class="fu">sum</span>(fi) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(fi))</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_motivos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-motivos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-motivos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;8: Principales motivos declarados entre quienes interrumpieron
+</figcaption>
+<div aria-describedby="tbl-motivos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">motivo_no_estudia</th>
+<th style="text-align: right;">fi</th>
+<th style="text-align: right;">hi%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vacaciones</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">61.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Problemas económicos</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">13.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Está trabajando</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">13.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Problemas familiares</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">4.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Otra razón</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quehaceres del hogar</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Terminó estudios/asiste a academia preuniversitaria</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No le interesa/no le gusta estudiar</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">No existe centro educativo en el centro poblado</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Los porcentajes de los motivos se calculan solamente con las respuestas válidas. Los campos vacíos no forman parte del denominador.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar código de R</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>motivos_grafico <span class="ot">&lt;-</span> tabla_motivos <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">8</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(motivos_grafico,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(motivo_no_estudia, <span class="st">`</span><span class="at">hi%</span><span class="st">`</span>), <span class="at">y =</span> <span class="st">`</span><span class="at">hi%</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#EF8618"</span>) <span class="sc">+</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">`</span><span class="at">hi%</span><span class="st">`</span>, <span class="st">"%"</span>)), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(motivos_grafico<span class="sc">$</span><span class="st">`</span><span class="at">hi%</span><span class="st">`</span>) <span class="sc">+</span> <span class="dv">10</span>)) <span class="sc">+</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Porcentaje de respuestas válidas (hi%)"</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Principales motivos declarados"</span>) <span class="sc">+</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  tema_grafico</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-motivos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-motivos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Informe_ENAHO_2024_Quarto_files/figure-html/fig-motivos-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-motivos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9: Principales motivos declarados entre quienes interrumpieron
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de la Figura 9 (gráfico de barras horizontales de frecuencia relativa porcentual, hi%):</strong> Vacaciones representa 61.7% de las 532 respuestas válidas, seguido de problemas económicos con 13.7% y trabajo con 13.2%. El predominio de vacaciones indica que parte de la ausencia de matrícula puede ser temporal. Los porcentajes no incluyen los registros que tienen el motivo vacío.</p>
+</section>
+</section>
+<section id="conclusiones" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Conclusiones</h1>
+<ul>
+<li>De los 3,484 jóvenes analizados, 877 interrumpieron sus estudios, lo que representa 25.2%.</li>
+<li>El porcentaje de interrupción es prácticamente similar entre hombres y mujeres.</li>
+<li>La interrupción es más frecuente entre los jóvenes pobres, quienes trabajan y los grupos de mayor edad.</li>
+<li>Los resultados son descriptivos y no demuestran relaciones de causa y efecto.</li>
+<li>El indicador identifica ausencia de matrícula en 2024 y no necesariamente abandono universitario definitivo.</li>
+</ul>
+</section>
+<section id="referencias" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Referencias</h1>
+<p>Instituto Nacional de Estadística e Informática. (2024). <em>Encuesta Nacional de Hogares 2024: ficha técnica</em>. INEI.</p>
+<p>Instituto Nacional de Estadística e Informática. (2024). <em>ENAHO 2024: cuestionarios y diccionarios de variables</em>. INEI.</p>
+<p>Instituto Nacional de Estadística e Informática. (s. f.). <em>Sistema de consulta de microdatos</em>. https://proyectos.inei.gob.pe/microdatos/</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="Informe_ENAHO_2024_Quarto_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

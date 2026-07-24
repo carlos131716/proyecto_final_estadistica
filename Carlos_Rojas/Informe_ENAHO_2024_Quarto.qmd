@@ -1,0 +1,569 @@
+---
+title: ""
+author: ""
+date: ""
+pagetitle: "Informe final de Estadística — ENAHO 2024"
+lang: es
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-title: "Contenido"
+    toc-depth: 3
+    number-sections: true
+    theme: cosmo
+    smooth-scroll: true
+    code-fold: true
+    code-summary: "Mostrar código de R"
+    css: estilos.css
+  docx:
+    toc: true
+    toc-title: "Índice"
+    number-sections: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: configuracion
+#| include: false
+
+paquetes <- c("readxl", "dplyr", "ggplot2", "knitr")
+faltantes <- paquetes[!paquetes %in% rownames(installed.packages())]
+
+if (length(faltantes) > 0) {
+  tipo <- if (.Platform$OS.type == "windows") "binary" else "source"
+  install.packages(faltantes, dependencies = TRUE,
+                   repos = "https://cloud.r-project.org", type = tipo)
+}
+
+library(readxl)
+library(dplyr)
+library(ggplot2)
+library(knitr)
+
+archivo <- "base_datos_enaho_2024_solo_datos.xlsx"
+
+if (!file.exists(archivo)) {
+  stop(paste0(
+    "No se encontró ", archivo,
+    ". Coloque el archivo Excel en la misma carpeta que este documento Quarto."
+  ))
+}
+
+datos <- read_excel(archivo, sheet = "Datos")
+
+datos <- datos |>
+  mutate(
+    # readxl puede importar estas columnas como texto. Se convierten antes
+    # de realizar cortes, promedios, cuantiles e histogramas.
+    edad = suppressWarnings(as.numeric(as.character(edad))),
+    ingreso_mensual_percapita = suppressWarnings(
+      as.numeric(gsub(",", "", as.character(ingreso_mensual_percapita),
+                      fixed = TRUE))
+    ),
+    interrumpio = if_else(
+      interrupcion_universitaria == "Interrumpió", 1L, 0L
+    ),
+    grupo_edad = cut(
+      edad,
+      breaks = c(17, 20, 23, 26, 29),
+      labels = c("18–20", "21–23", "24–26", "27–29")
+    ),
+    pobreza_simple = case_when(
+      condicion_pobreza %in% c("Pobre extremo", "Pobre no extremo") ~ "Pobre",
+      condicion_pobreza == "No pobre" ~ "No pobre",
+      TRUE ~ NA_character_
+    )
+  )
+
+if (all(is.na(datos$edad))) {
+  stop("La columna edad no pudo convertirse a números. Revise la hoja Datos del Excel.")
+}
+
+tema_grafico <- theme_minimal(base_size = 11) +
+  theme(
+    plot.title = element_text(face = "bold", color = "#14365D", hjust = 0.5),
+    panel.grid.minor = element_blank()
+  )
+```
+
+::: {.caratula}
+::: {.encabezado-caratula}
+**UNIVERSIDAD NACIONAL AGRARIA DE LA SELVA**
+
+**FACULTAD DE INGENIERÍA EN INFORMÁTICA Y SISTEMAS**
+
+**ESCUELA PROFESIONAL DE INGENIERÍA EN INFORMÁTICA Y SISTEMAS**
+:::
+
+::: {.logos-caratula}
+![](imagenes/logo_unas.png){fig-alt="Logotipo de la Universidad Nacional Agraria de la Selva" width="125"}
+
+![](imagenes/logo_fiis.png){fig-alt="Logotipo de la Facultad de Ingeniería en Informática y Sistemas" width="115"}
+:::
+
+::: {.titulo-caratula}
+**ANÁLISIS ESTADÍSTICO DE LOS FACTORES SOCIOECONÓMICOS RELACIONADOS CON LA INTERRUPCIÓN DE LOS ESTUDIOS UNIVERSITARIOS EN JÓVENES DE 18 A 29 AÑOS DEL PERÚ, SEGÚN LA ENAHO 2024**
+:::
+
+::: {.datos-caratula}
+**ALUMNO:** Rojas Fernandez Carlos Antonio
+
+**DOCENTE:** Bermúdez Pino, Wilmer Julio
+
+**ASIGNATURA:** Estadística General
+:::
+
+::: {.pie-caratula}
+**TINGO MARÍA – PERÚ**
+
+**2026**
+:::
+:::
+
+{{< pagebreak >}}
+
+# Introducción
+
+La interrupción de los estudios universitarios constituye un fenómeno relevante porque puede afectar la formación profesional, la inserción laboral y las oportunidades de movilidad social. El presente informe analiza a jóvenes peruanos de 18 a 29 años con educación superior universitaria incompleta utilizando los microdatos de la Encuesta Nacional de Hogares 2024.
+
+La ENAHO no contiene una variable denominada *deserción universitaria*. En este estudio, la interrupción operativa identifica a los jóvenes con educación universitaria incompleta que no estaban matriculados en 2024. Por ello, los resultados describen ausencia de matrícula y no necesariamente abandono definitivo.
+
+# Objetivos
+
+## Objetivo general
+
+Realizar un análisis estadístico descriptivo y comparativo de las características socioeconómicas relacionadas con la interrupción de los estudios universitarios en jóvenes de 18 a 29 años del Perú, utilizando los microdatos de la ENAHO 2024.
+
+## Objetivos específicos
+
+- Describir la interrupción universitaria mediante frecuencias absolutas y relativas.
+- Analizar la edad y el ingreso mensual per cápita mediante medidas estadísticas.
+- Comparar descriptivamente la interrupción según sexo, pobreza, trabajo, edad y departamento.
+- Elaborar tablas y gráficos reproducibles en RStudio.
+
+# Metodología
+
+La investigación presenta un enfoque cuantitativo, con alcance descriptivo y comparativo. El diseño es no experimental u observacional, transversal y basado en datos secundarios.
+
+La unidad de análisis es cada joven de 18 a 29 años con educación superior universitaria incompleta registrado en la ENAHO 2024. La muestra analítica contiene **`r format(nrow(datos), big.mark = ",")` registros válidos y únicos**.
+
+Se utilizaron los módulos 02, 03, 05 y 34 de la ENAHO. El análisis comprende frecuencias (`fi`), frecuencias relativas (`hi`), porcentajes (`hi%`), media, mediana, moda, varianza, desviación estándar, coeficiente de variación, cuartiles, deciles y gráficos estadísticos.
+
+Para cada categoría, el porcentaje de interrupción se calcula mediante:
+
+$$
+hi\% = \frac{fi}{n_i}\times 100
+$$
+
+# Resultados
+
+## Interrupción universitaria
+
+```{r}
+#| label: tbl-interrupcion
+#| tbl-cap: "Distribución de los jóvenes según interrupción universitaria"
+
+tabla_interrupcion <- datos |>
+  count(interrupcion_universitaria, name = "fi") |>
+  mutate(
+    hi = fi / sum(fi),
+    `hi%` = round(hi * 100, 1)
+  ) |>
+  rename(Condición = interrupcion_universitaria)
+
+kable(tabla_interrupcion, align = c("l", "r", "r", "r"))
+```
+
+De los `r format(sum(datos$interrumpio), big.mark = ",")` jóvenes que interrumpieron sus estudios, estos representan el `r round(mean(datos$interrumpio) * 100, 1)`% de los registros analizados.
+
+```{r}
+#| label: fig-interrupcion
+#| fig-cap: "Distribución porcentual de la interrupción universitaria"
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(tabla_interrupcion,
+       aes(x = "", y = `hi%`, fill = Condición)) +
+  geom_col(width = 1, color = "white") +
+  coord_polar(theta = "y") +
+  geom_text(aes(label = paste0(`hi%`, "%")),
+            position = position_stack(vjust = 0.5)) +
+  scale_fill_manual(values = c("Interrumpió" = "#EF8618",
+                               "No interrumpió" = "#16747D")) +
+  labs(fill = "Condición") +
+  theme_void()
+```
+
+**Interpretación de la Figura 1 (gráfico circular de frecuencia relativa porcentual, hi%):** El `r round(mean(datos$interrumpio) * 100, 1)`% de los `r format(nrow(datos), big.mark = ",")` jóvenes interrumpió sus estudios y el `r round((1 - mean(datos$interrumpio)) * 100, 1)`% no los interrumpió. En términos muestrales, aproximadamente uno de cada cuatro jóvenes no estaba matriculado en 2024. Este resultado describe interrupción y no necesariamente abandono definitivo.
+
+## Interrupción según sexo
+
+```{r}
+#| label: tbl-sexo
+#| tbl-cap: "Interrupción universitaria según sexo"
+
+tabla_sexo <- datos |>
+  group_by(sexo) |>
+  summarise(
+    ni = n(),
+    fi = sum(interrumpio),
+    hi = fi / ni,
+    `hi%` = round(hi * 100, 1),
+    .groups = "drop"
+  ) |>
+  rename(`Xi (sexo)` = sexo)
+
+kable(tabla_sexo, align = c("l", "r", "r", "r", "r"))
+```
+
+`Xi` representa la categoría de sexo; `ni` es el total del grupo; `fi` es la cantidad que interrumpió; `hi` es la frecuencia relativa y `hi%` es su expresión porcentual.
+
+```{r}
+#| label: fig-sexo
+#| fig-cap: "Porcentaje de interrupción universitaria según sexo"
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(tabla_sexo, aes(x = `Xi (sexo)`, y = `hi%`)) +
+  geom_col(fill = "#16747D", width = 0.65) +
+  geom_text(aes(label = paste0(`hi%`, "%")), vjust = -0.5) +
+  labs(x = "Sexo", y = "Porcentaje de interrupción (hi%)",
+       title = "Interrupción universitaria según sexo") +
+  coord_cartesian(ylim = c(0, 32)) +
+  tema_grafico
+```
+
+**Interpretación de la Figura 2 (gráfico de barras de frecuencia relativa porcentual, hi%):** De los 1,701 hombres analizados, 430 interrumpieron sus estudios, lo que representa 25.3%. Entre las mujeres, 447 de 1,783 interrumpieron, equivalente a 25.1%. La diferencia es solamente de 0.2 puntos porcentuales, por lo que ambos grupos presentan porcentajes prácticamente similares.
+
+## Área, pobreza, trabajo e internet
+
+```{r}
+#| label: tbl-socioeconomica
+#| tbl-cap: "Interrupción según características socioeconómicas"
+
+resumen_categoria <- function(variable, nombre) {
+  datos |>
+    filter(!is.na({{ variable }})) |>
+    group_by(Categoría = {{ variable }}) |>
+    summarise(
+      n = n(),
+      fi = sum(interrumpio),
+      `hi%` = round(fi / n * 100, 1),
+      .groups = "drop"
+    ) |>
+    mutate(Variable = nombre, .before = 1)
+}
+
+tabla_socioeconomica <- bind_rows(
+  resumen_categoria(area, "Área"),
+  resumen_categoria(pobreza_simple, "Pobreza"),
+  resumen_categoria(trabajo_semana_pasada, "Trabajo"),
+  resumen_categoria(uso_internet_ultimo_mes, "Internet")
+)
+
+kable(tabla_socioeconomica, align = c("l", "l", "r", "r", "r"))
+```
+
+Para la variable trabajo se utilizan solamente los registros con información disponible. Los valores vacíos no forman parte del denominador de ese porcentaje.
+
+```{r}
+#| label: fig-pobreza
+#| fig-cap: "Porcentaje de interrupción según condición de pobreza"
+#| fig-width: 7
+#| fig-height: 4.5
+
+grafico_pobreza <- tabla_socioeconomica |>
+  filter(Variable == "Pobreza")
+
+ggplot(grafico_pobreza, aes(x = Categoría, y = `hi%`)) +
+  geom_col(fill = "#193A66", width = 0.65) +
+  geom_text(aes(label = paste0(`hi%`, "%")), vjust = -0.5) +
+  labs(x = NULL, y = "Porcentaje de interrupción (hi%)",
+       title = "Interrupción según condición de pobreza") +
+  coord_cartesian(ylim = c(0, 55)) +
+  tema_grafico
+```
+
+**Interpretación de la Figura 3 (gráfico de barras de frecuencia relativa porcentual, hi%):** Entre los jóvenes pobres, 123 de 293 interrumpieron sus estudios, equivalente a 42.0%. Entre los no pobres, interrumpieron 754 de 3,191, equivalente a 23.6%. La diferencia descriptiva es de 18.4 puntos porcentuales; sin embargo, el gráfico no demuestra que la pobreza sea la causa de la interrupción.
+
+## Edad
+
+```{r}
+#| label: tbl-edad
+#| tbl-cap: "Distribución de frecuencias de la edad"
+
+tabla_edad <- datos |>
+  count(edad, name = "fi") |>
+  arrange(edad) |>
+  mutate(
+    Fi = cumsum(fi),
+    hi = fi / sum(fi),
+    Hi = cumsum(hi),
+    `hi%` = round(hi * 100, 1),
+    `Hi%` = round(Hi * 100, 1)
+  )
+
+kable(tabla_edad, digits = 3)
+```
+
+```{r}
+#| label: fig-edad
+#| fig-cap: "Frecuencia absoluta de jóvenes según edad"
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(tabla_edad, aes(x = factor(edad), y = fi)) +
+  geom_col(fill = "#69AEC9") +
+  labs(x = "Edad (años)", y = "Frecuencia absoluta (fi)",
+       title = "Distribución de jóvenes según edad") +
+  tema_grafico
+```
+
+**Interpretación de la Figura 4 (gráfico de barras de frecuencia absoluta, fi):** Las edades de 20 y 21 años presentan la mayor frecuencia, con 493 jóvenes en cada edad. A partir de los 22 años, la cantidad de observaciones tiende a disminuir. Por ello, la muestra se concentra principalmente en las edades más jóvenes del rango estudiado.
+
+```{r}
+#| label: tbl-estadisticos-edad
+#| tbl-cap: "Estadísticos descriptivos de la edad"
+
+moda <- function(x) {
+  valores <- unique(na.omit(x))
+  valores[which.max(tabulate(match(x, valores)))]
+}
+
+estadisticos_edad <- data.frame(
+  Estadístico = c("Media", "Mediana", "Moda", "Varianza",
+                  "Desviación estándar", "Coeficiente de variación",
+                  "Mínimo", "Máximo"),
+  Resultado = c(
+    mean(datos$edad, na.rm = TRUE),
+    median(datos$edad, na.rm = TRUE),
+    moda(datos$edad),
+    var(datos$edad, na.rm = TRUE),
+    sd(datos$edad, na.rm = TRUE),
+    sd(datos$edad, na.rm = TRUE) / mean(datos$edad, na.rm = TRUE) * 100,
+    min(datos$edad, na.rm = TRUE),
+    max(datos$edad, na.rm = TRUE)
+  )
+)
+
+kable(estadisticos_edad, digits = 2)
+```
+
+### Cuartiles de la edad
+
+```{r}
+cuartiles_edad <- quantile(datos$edad, c(.25, .50, .75), na.rm = TRUE)
+```
+
+- **Q1:** el 25% tiene `r cuartiles_edad[1]` años o menos.
+- **Q2 – Mediana:** el 50% tiene `r cuartiles_edad[2]` años o menos.
+- **Q3:** el 75% tiene `r cuartiles_edad[3]` años o menos.
+
+### Deciles de la edad
+
+```{r}
+deciles_edad <- quantile(datos$edad, seq(.10, .90, .10), na.rm = TRUE)
+data.frame(
+  Decil = paste0("D", 1:9),
+  Interpretación = paste0(seq(10, 90, 10),
+                          "% tiene ", as.numeric(deciles_edad),
+                          " años o menos")
+) |>
+  kable()
+```
+
+## Ingreso mensual per cápita
+
+```{r}
+#| label: fig-ingreso
+#| fig-cap: "Distribución del ingreso mensual per cápita hasta el percentil 99"
+#| fig-width: 7
+#| fig-height: 4.5
+
+p99 <- quantile(datos$ingreso_mensual_percapita, .99, na.rm = TRUE)
+
+ggplot(datos |>
+         filter(!is.na(ingreso_mensual_percapita),
+                ingreso_mensual_percapita <= p99),
+       aes(x = ingreso_mensual_percapita)) +
+  geom_histogram(bins = 30, fill = "#69AEC9", color = "white") +
+  labs(x = "Soles por persona", y = "Frecuencia absoluta (fi)",
+       title = "Distribución del ingreso mensual per cápita") +
+  tema_grafico
+```
+
+**Interpretación de la Figura 5 (histograma de frecuencia absoluta, fi):** Los ingresos se concentran principalmente en los valores bajos y medios y disminuyen conforme aumenta el ingreso. La cola hacia la derecha muestra una distribución asimétrica positiva. El gráfico se limita al percentil 99 para facilitar su lectura, pero los valores superiores permanecen incluidos en los cálculos estadísticos.
+
+```{r}
+#| label: fig-caja-ingreso
+#| fig-cap: "Ingreso mensual per cápita según interrupción"
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(datos, aes(x = interrupcion_universitaria,
+                  y = ingreso_mensual_percapita)) +
+  geom_boxplot(fill = "#69AEC9", outlier.size = 1) +
+  coord_cartesian(ylim = c(0, 5000)) +
+  labs(x = NULL, y = "Soles por persona",
+       title = "Ingreso mensual per cápita según interrupción") +
+  tema_grafico
+```
+
+**Interpretación de la Figura 6 (diagrama de caja y bigotes):** La mediana del ingreso mensual per cápita es S/ 1,001.21 entre quienes interrumpieron y S/ 1,096.05 entre quienes no interrumpieron. Las cajas se superponen ampliamente, por lo que la diferencia central es moderada. Los puntos ubicados sobre los bigotes representan valores extremos y no necesariamente errores.
+
+### Cuartiles del ingreso
+
+```{r}
+cuartiles_ingreso <- quantile(datos$ingreso_mensual_percapita,
+                              c(.25, .50, .75), na.rm = TRUE)
+```
+
+- **Q1:** el 25% presenta un ingreso de S/ `r format(round(cuartiles_ingreso[1], 2), nsmall = 2, big.mark = ",")` o menos.
+- **Q2 – Mediana:** el 50% presenta un ingreso de S/ `r format(round(cuartiles_ingreso[2], 2), nsmall = 2, big.mark = ",")` o menos.
+- **Q3:** el 75% presenta un ingreso de S/ `r format(round(cuartiles_ingreso[3], 2), nsmall = 2, big.mark = ",")` o menos.
+
+### Deciles del ingreso
+
+```{r}
+deciles_ingreso <- quantile(datos$ingreso_mensual_percapita,
+                            seq(.10, .90, .10), na.rm = TRUE)
+data.frame(
+  Decil = paste0("D", 1:9),
+  `Ingreso mensual per cápita` = paste0(
+    "S/ ", format(round(as.numeric(deciles_ingreso), 2),
+                  nsmall = 2, big.mark = ",")
+  )
+) |>
+  kable()
+```
+
+## Interrupción según grupo de edad
+
+```{r}
+#| label: tbl-grupo-edad
+#| tbl-cap: "Interrupción universitaria según grupo de edad"
+
+tabla_grupo_edad <- datos |>
+  filter(!is.na(grupo_edad)) |>
+  group_by(grupo_edad) |>
+  summarise(
+    ni = n(), fi = sum(interrumpio),
+    `hi%` = round(fi / ni * 100, 1),
+    .groups = "drop"
+  )
+
+kable(tabla_grupo_edad)
+```
+
+```{r}
+#| label: fig-grupo-edad
+#| fig-cap: "Porcentaje de interrupción universitaria según grupo de edad"
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(tabla_grupo_edad, aes(x = grupo_edad, y = `hi%`)) +
+  geom_col(fill = "#16747D", width = 0.65) +
+  geom_text(aes(label = paste0(`hi%`, "%")), vjust = -0.5) +
+  labs(x = "Grupo de edad", y = "Porcentaje de interrupción (hi%)",
+       title = "Interrupción según grupo de edad") +
+  coord_cartesian(ylim = c(0, 65)) +
+  tema_grafico
+```
+
+**Interpretación de la Figura 7 (gráfico de barras de frecuencia relativa porcentual, hi%):** La interrupción fue 18.3% entre los jóvenes de 18 a 20 años, 18.3% entre 21 y 23 años, 34.9% entre 24 y 26 años y 53.8% entre 27 y 29 años. El porcentaje es mayor en los grupos de mayor edad, aunque esta comparación descriptiva no demuestra causalidad.
+
+## Departamentos con mayor porcentaje de interrupción
+
+```{r}
+#| label: tbl-departamento
+#| tbl-cap: "Departamentos con mayor porcentaje de interrupción"
+
+tabla_departamento <- datos |>
+  filter(!is.na(departamento)) |>
+  group_by(departamento) |>
+  summarise(
+    ni = n(), fi = sum(interrumpio),
+    `hi%` = round(fi / ni * 100, 1),
+    .groups = "drop"
+  ) |>
+  arrange(desc(`hi%`)) |>
+  slice_head(n = 10)
+
+kable(tabla_departamento)
+```
+
+```{r}
+#| label: fig-departamento
+#| fig-cap: "Departamentos con mayor porcentaje de interrupción"
+#| fig-width: 7
+#| fig-height: 5
+
+ggplot(tabla_departamento,
+       aes(x = reorder(departamento, `hi%`), y = `hi%`)) +
+  geom_col(fill = "#193A66") +
+  geom_text(aes(label = paste0(`hi%`, "%")), hjust = -0.15) +
+  coord_flip(ylim = c(0, max(tabla_departamento$`hi%`) + 7)) +
+  labs(x = NULL, y = "Porcentaje de interrupción (hi%)",
+       title = "Departamentos con mayor porcentaje de interrupción") +
+  tema_grafico
+```
+
+**Interpretación de la Figura 8 (gráfico de barras horizontales de frecuencia relativa porcentual, hi%):** Ayacucho presenta el mayor porcentaje de interrupción, con 38.0% (35 de 92 jóvenes), seguido de Pasco con 37.8% (31 de 82) y Madre de Dios con 33.8% (23 de 68). Los porcentajes se calcularon mediante `fi ÷ ni × 100` y deben interpretarse considerando que el tamaño del grupo es diferente en cada departamento.
+
+## Motivos declarados
+
+```{r}
+#| label: tbl-motivos
+#| tbl-cap: "Principales motivos declarados entre quienes interrumpieron"
+
+tabla_motivos <- datos |>
+  filter(interrumpio == 1, !is.na(motivo_no_estudia),
+         motivo_no_estudia != "") |>
+  count(motivo_no_estudia, name = "fi") |>
+  mutate(`hi%` = round(fi / sum(fi) * 100, 1)) |>
+  arrange(desc(fi))
+
+kable(tabla_motivos)
+```
+
+Los porcentajes de los motivos se calculan solamente con las respuestas válidas. Los campos vacíos no forman parte del denominador.
+
+```{r}
+#| label: fig-motivos
+#| fig-cap: "Principales motivos declarados entre quienes interrumpieron"
+#| fig-width: 7
+#| fig-height: 5
+
+motivos_grafico <- tabla_motivos |> slice_head(n = 8)
+
+ggplot(motivos_grafico,
+       aes(x = reorder(motivo_no_estudia, `hi%`), y = `hi%`)) +
+  geom_col(fill = "#EF8618") +
+  geom_text(aes(label = paste0(`hi%`, "%")), hjust = -0.15) +
+  coord_flip(ylim = c(0, max(motivos_grafico$`hi%`) + 10)) +
+  labs(x = NULL, y = "Porcentaje de respuestas válidas (hi%)",
+       title = "Principales motivos declarados") +
+  tema_grafico
+```
+
+**Interpretación de la Figura 9 (gráfico de barras horizontales de frecuencia relativa porcentual, hi%):** Vacaciones representa 61.7% de las 532 respuestas válidas, seguido de problemas económicos con 13.7% y trabajo con 13.2%. El predominio de vacaciones indica que parte de la ausencia de matrícula puede ser temporal. Los porcentajes no incluyen los registros que tienen el motivo vacío.
+
+# Conclusiones
+
+- De los `r format(nrow(datos), big.mark = ",")` jóvenes analizados, `r format(sum(datos$interrumpio), big.mark = ",")` interrumpieron sus estudios, lo que representa `r round(mean(datos$interrumpio) * 100, 1)`%.
+- El porcentaje de interrupción es prácticamente similar entre hombres y mujeres.
+- La interrupción es más frecuente entre los jóvenes pobres, quienes trabajan y los grupos de mayor edad.
+- Los resultados son descriptivos y no demuestran relaciones de causa y efecto.
+- El indicador identifica ausencia de matrícula en 2024 y no necesariamente abandono universitario definitivo.
+
+# Referencias
+
+Instituto Nacional de Estadística e Informática. (2024). *Encuesta Nacional de Hogares 2024: ficha técnica*. INEI.
+
+Instituto Nacional de Estadística e Informática. (2024). *ENAHO 2024: cuestionarios y diccionarios de variables*. INEI.
+
+Instituto Nacional de Estadística e Informática. (s. f.). *Sistema de consulta de microdatos*. https://proyectos.inei.gob.pe/microdatos/

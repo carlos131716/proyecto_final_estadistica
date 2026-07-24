@@ -1,0 +1,67 @@
+.caratula {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  padding: 1rem 1.5rem 2rem 1.5rem;
+  page-break-after: always;
+  break-after: page;
+}
+
+.encabezado-caratula {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.encabezado-caratula p {
+  margin: 0.2rem 0;
+}
+
+.logos-caratula {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  margin: 1rem 0;
+}
+
+.logos-caratula p {
+  margin: 0;
+}
+
+.titulo-caratula {
+  max-width: 850px;
+  margin: 1rem auto;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.datos-caratula {
+  width: min(650px, 90%);
+  margin: 1rem auto;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.datos-caratula p {
+  margin: 0.45rem 0;
+}
+
+.pie-caratula {
+  line-height: 1.35;
+}
+
+.pie-caratula p {
+  margin: 0.2rem 0;
+}
+
+@media (max-width: 700px) {
+  .logos-caratula {
+    gap: 1.5rem;
+  }
+
+  .titulo-caratula {
+    font-size: 1rem;
+  }
+}

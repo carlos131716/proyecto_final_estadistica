@@ -1,0 +1,31 @@
+INSTRUCCIONES PARA GENERAR EL INFORME EN WORD
+
+1. Descomprima todos los archivos en una sola carpeta.
+2. Abra RStudio.
+3. Abra el archivo Informe_ENAHO_2024_Quarto.qmd.
+4. Verifique que base_datos_enaho_2024_solo_datos.xlsx esté en la misma carpeta.
+5. Pulse el botón Render ubicado en la parte superior del editor.
+6. La primera ejecución puede instalar readxl, dplyr, ggplot2 y knitr.
+7. Al finalizar se crearán dos archivos en la misma carpeta:
+   - Informe_ENAHO_2024_Quarto.html: informe con tabla de contenido a la izquierda.
+   - Informe_ENAHO_2024_Quarto.docx: informe Word con índice dentro del documento.
+
+No elimine la carpeta imagenes ni el archivo estilos.css. Ambos son necesarios
+para mostrar la carátula y los logotipos correctamente.
+
+PARA VER EL MENÚ A LA IZQUIERDA
+
+- Debe abrir o previsualizar el archivo HTML, no el Word.
+- En RStudio, use la flecha ubicada junto al botón Render y seleccione
+  Render HTML si solamente desea generar la página con menú lateral.
+- Si la consola muestra "--to docx", está generando Word y no aparecerá
+  el menú lateral. Para verlo debe mostrar "--to html".
+
+La plantilla convierte automáticamente las columnas edad e ingreso a formato
+numérico, incluso cuando Excel las entrega inicialmente como texto.
+
+Si RStudio pregunta por la carpeta de trabajo, no es necesario seleccionar otra:
+Quarto ejecuta el documento tomando como referencia la carpeta del archivo .qmd.
+
+Si aparece un error indicando que Quarto no está instalado, actualice RStudio o
+descargue Quarto desde https://quarto.org/docs/get-started/.
